@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Social Blaster</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="logo">Social Blaster</div>
+        <div class="mode-toggle">
+          <button id="themeToggle">🌙</button>
+        </div>
+      </header>
+      <main class="main-layout">
+        <aside class="sidebar">
+          <div class="sidebar-section">
+            <h3>Access</h3>
+            <button id="navClientLogin" class="nav-btn">Client Login</button>
+            <button id="navAdminLogin" class="nav-btn">Admin Login</button>
+          </div>
+          <div class="sidebar-section" id="clientNav" style="display: none">
+            <h3>Platforms</h3>
+            <div id="platformButtons"></div>
+          </div>
+          <div class="sidebar-section" id="adminNav" style="display: none">
+            <h3>Admin</h3>
+            <button class="nav-btn" data-view="admin-dashboard">Dashboard</button>
+            <button class="nav-btn" data-view="admin-licenses">Licenses</button>
+            <button class="nav-btn" data-view="admin-logs">Logs</button>
+          </div>
+        </aside>
+        <section class="content">
+          <div id="viewClientLogin" class="view active">
+            <h2>Client Login (License Key)</h2>
+            <div class="card">
+              <label>License Key</label>
+              <input id="clientLicenseKey" type="text" placeholder="Paste license key" />
+              <label>Email (optional)</label>
+              <input id="clientEmail" type="email" placeholder="you@business.com" />
+              <button id="clientLoginBtn" class="primary">Login</button>
+              <div id="clientLoginStatus" class="status"></div>
+            </div>
+          </div>
+
+          <div id="viewAdminLogin" class="view">
+            <h2>Admin Login</h2>
+            <div class="card">
+              <label>Email</label>
+              <input id="adminEmail" type="email" />
+              <label>Password</label>
+              <input id="adminPassword" type="password" />
+              <button id="adminLoginBtn" class="primary">Login</button>
+              <div id="adminLoginStatus" class="status"></div>
+            </div>
+          </div>
+
+          <div id="viewAdminDashboard" class="view">
+            <h2>Admin Dashboard</h2>
+            <div class="stats-grid" id="adminStats"></div>
+          </div>
+
+          <div id="viewAdminLicenses" class="view">
+            <h2>Licenses</h2>
+            <div class="card">
+              <h3>Create License</h3>
+              <div class="grid-2">
+                <div>
+                  <label>Platforms</label>
+                  <div class="pill-group" id="licensePlatforms">
+                    <span data-platform="whatsapp" class="pill">WhatsApp</span>
+                    <span data-platform="telegram" class="pill">Telegram</span>
+                    <span data-platform="facebook" class="pill">Facebook</span>
+                    <span data-platform="linkedin" class="pill">LinkedIn</span>
+                    <span data-platform="instagram" class="pill">Instagram</span>
+                    <span data-platform="email" class="pill">Email</span>
+                    <span data-platform="gmap" class="pill">Google Maps</span>
+                  </div>
+                </div>
+                <div>
+                  <label>Validity (days, 0 = lifetime)</label>
+                  <input id="validityDays" type="number" value="30" />
+                  <label>Daily message limit</label>
+                  <input id="dailyLimit" type="number" value="0" />
+                  <label>Total message limit</label>
+                  <input id="totalLimit" type="number" value="0" />
+                </div>
+              </div>
+              <button id="createLicenseBtn" class="primary">Generate License</button>
+              <div id="createLicenseResult" class="status"></div>
+            </div>
+            <div class="card">
+              <h3>Existing Licenses</h3>
+              <table id="licensesTable">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Platforms</th>
+                    <th>Expires</th>
+                    <th>Active</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="viewAdminLogs" class="view">
+            <h2>Activity Logs</h2>
+            <div class="card" id="logsContainer"></div>
+          </div>
+
+          <div id="viewClientDashboard" class="view">
+            <h2>Client Dashboard</h2>
+            <p>Select a platform from the left sidebar.</p>
+            <div class="cards-row" id="clientCards"></div>
+          </div>
+
+          <div id="viewPlatform" class="view">
+            <h2 id="platformTitle">Platform</h2>
+            <div class="card" id="platformContent"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="renderer.js"></script>
+  </body>
+</html>
+

@@ -1,0 +1,8 @@
+{
+  "name": "automation-monorepo",
+  "private": true,
+  "workspaces": [
+    "app",
+    "backend"
+  ]
+}
